@@ -5,6 +5,12 @@ on:
     # Setiap hari pukul 22.17 UTC (05.17 WIB). Menit selain 0 dipilih karena awal jam
     # adalah waktu tersibuk GitHub; run terjadwal tetap bisa tertunda hingga beberapa jam.
     - cron: "17 22 * * *"
+    # Jadwal cadangan pukul 18.17 UTC (01.17 WIB). Pada akhir November 2026 run terjadwal
+    # beberapa kali tertunda 12 sampai 19 jam atau tidak terpicu sama sekali. Jadwal kedua
+    # ini menjaga data tetap diperbarui setiap hari. Menjalankan pembaruan dua kali aman:
+    # makalah yang sudah ada tidak diambil atau diringkas ulang, dan run yang bertumpuk
+    # mengantre lewat grup concurrency "pages" di bawah.
+    - cron: "17 18 * * *"
   workflow_dispatch:
   push:
     branches: [main]

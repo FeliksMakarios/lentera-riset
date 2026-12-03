@@ -212,8 +212,16 @@ class SiteOutputTest(unittest.TestCase):
 class ScheduleTest(unittest.TestCase):
     def test_cron_avoids_the_top_of_the_hour(self):
         workflow = (ROOT / ".github/workflows/update.yml").read_text()
-        minute = re.search(r'cron: "(\d+) ', workflow).group(1)
-        self.assertNotEqual(minute, "0")
+        minutes = re.findall(r'cron: "(\d+) ', workflow)
+        self.assertTrue(minutes)
+        for minute in minutes:
+            self.assertNotEqual(minute, "0")
+
+    def test_backup_schedule_runs_at_a_different_hour(self):
+        workflow = (ROOT / ".github/workflows/update.yml").read_text()
+        hours = re.findall(r'cron: "\d+ (\d+) ', workflow)
+        self.assertEqual(len(hours), 2)
+        self.assertEqual(len(set(hours)), 2)
 
     def test_worker_has_daily_limits(self):
         wrangler = tomllib.loads((ROOT / "worker/wrangler.toml").read_text())

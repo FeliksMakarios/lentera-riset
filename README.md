@@ -38,7 +38,7 @@ Pengunjung ──► halaman Cari ──► Cloudflare Worker ──► embeddin
 Pengunjung ──► Tanya makalah ini ──► Cloudflare Worker ──► qa/<id>.json + PDF makalah ──► jawaban Gemini
 ```
 
-Semuanya berjalan di GitHub Actions setiap hari. Jadwalnya pukul 05.17 WIB (22.17 UTC); menit selain 0 dipilih karena awal jam adalah waktu tersibuk GitHub. GitHub sering menunda run terjadwal hingga beberapa jam, jadi data biasanya baru diperbarui pagi hari WIB. Data disimpan di `data/papers.json` dan `data/embeddings.json` di dalam repositori, jadi tidak perlu basis data. Makalah yang sudah diringkas tidak diringkas ulang, kecuali abstraknya berubah. Begitu pula vektornya.
+Semuanya berjalan di GitHub Actions setiap hari, dengan dua jadwal: pukul 05.17 WIB (22.17 UTC) dan jadwal cadangan pukul 01.17 WIB (18.17 UTC). Menit selain 0 dipilih karena awal jam adalah waktu tersibuk GitHub. GitHub sering menunda run terjadwal hingga beberapa jam, bahkan kadang melewatkannya, jadi jadwal kedua menjaga data tetap diperbarui setiap hari. Menjalankan pembaruan dua kali aman karena makalah yang sudah ada tidak diambil atau diringkas ulang. Data disimpan di `data/papers.json` dan `data/embeddings.json` di dalam repositori, jadi tidak perlu basis data. Makalah yang sudah diringkas tidak diringkas ulang, kecuali abstraknya berubah. Begitu pula vektornya.
 
 Data untuk peramban dipecah supaya halaman tetap ringan: `catalog.json` hanya berisi metadata untuk saringan (dipakai halaman Makalah), `texts.json` berisi TL;DR untuk kartu (dimuat tab Terbaru dan halaman Cari), dan `search-index.json` berisi vektor makna.
 

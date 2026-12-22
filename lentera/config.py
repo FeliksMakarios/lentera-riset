@@ -50,6 +50,7 @@ class Config:
     topics: list[Topic] = field(default_factory=list)
     acl: dict = field(default_factory=dict)
     openalex: dict = field(default_factory=dict)
+    core: dict = field(default_factory=dict)
     signals: dict = field(default_factory=dict)
     embeddings: dict = field(default_factory=dict)
     search: dict = field(default_factory=dict)
@@ -120,6 +121,7 @@ def load_config(path: Path = DEFAULT_CONFIG) -> Config:
         topics=topics,
         acl=raw.get("acl", {}),
         openalex=raw.get("openalex", {}),
+        core=raw.get("core", {}),
         signals=raw.get("signals", {}),
         embeddings=raw.get("embeddings", {}),
         search=raw.get("search", {}),

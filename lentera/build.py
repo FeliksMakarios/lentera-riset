@@ -457,14 +457,19 @@ def home_body(config: Config, trending: list[dict], newest: list[dict], newest_t
     per_page = int(config.site.get("newest_per_page", 7))
     stats = stats or {}
     facts = []
+    date_html = ""
     if stats.get("updated_at"):
-        facts.append(f'Diperbarui <time datetime="{esc(stats["updated_at"])}">{date_id(stats["updated_at"])}</time>')
+        date_html = (f'<span class="facts-date">Diperbarui <time datetime="{esc(stats["updated_at"])}">'
+                     f'{date_id(stats["updated_at"])}</time></span>')
     if stats.get("new"):
         facts.append(f'<a href="index.html?tab=terbaru" id="new-link"><b>{stats["new"]} makalah baru</b></a>')
     facts.append(f"{newest_total} makalah")
     if stats.get("languages"):
         facts.append(f'{stats["languages"]} bahasa')
-    facts_html = '<p class="home-facts">' + '<span class="dot" aria-hidden="true"> · </span>'.join(facts) + "</p>"
+    # Di layar sempit tanggal mendapat baris sendiri dan titik setelahnya disembunyikan,
+    # supaya tidak ada titik pemisah di ujung baris.
+    dot = '<span class="dot" aria-hidden="true"> · </span>'
+    facts_html = f'<p class="home-facts">{date_html}{dot if date_html else ""}{dot.join(facts)}</p>'
     trending_cards = "\n".join(card(config, p, rank=i, ask=ask) for i, p in enumerate(trending, 1))
     newest_cards = "\n".join(card(config, p, ask=ask) for p in newest[:per_page])
     pages = max(1, -(-newest_total // per_page))
@@ -906,7 +911,10 @@ def paper_body(config: Config, paper: dict, lang_pages: dict | None = None, simi
             '<p class="langs"><b>Bahasa yang dikaji:</b> ' + "".join(f'<span class="chip">{esc(l)}</span>' for l in shown) + more + "</p>"
             if langs else ""
         )
-        if summary.get("source") == "full_text":
+        if summary.get("source") == "full_text" and summary.get("via") == "core":
+            name = f'<a href="{esc(summary["via_url"])}">CORE</a>' if summary.get("via_url") else "CORE"
+            basis = f"dari teks lengkap makalah yang disediakan {name}"
+        elif summary.get("source") == "full_text":
             basis = "dari isi lengkap makalah (PDF)"
         else:
             basis = "hanya dari judul dan abstrak, karena PDF akses terbuka tidak tersedia"
@@ -990,7 +998,7 @@ def about_body(config: Config) -> str:
 <li>Setiap makalah diberi <b>skor relevansi</b> berdasarkan kata kunci yang muncul di judul dan abstraknya. Kata kunci di judul bernilai dua kali lipat.</li>
 <li>Sistem mengumpulkan <b>sinyal keramaian</b> dari Hugging Face Papers, Hacker News, GitHub, dan jumlah sitasi dari Semantic Scholar.</li>
 <li>Skor akhir adalah relevansi ditambah keramaian, lalu berkurang separuh setiap {esc(str(config.ranking.get('half_life_days', 14)))} hari supaya makalah baru tidak tenggelam.</li>
-<li>Gemini membaca isi lengkap makalah (PDF akses terbuka) dan menyusun ringkasan dalam bahasa Inggris dan Indonesia dengan enam bagian: latar belakang masalah, penelitian terkait, kontribusi dan kebaruan, metode, hasil dan pembahasan, serta penelitian selanjutnya. TL;DR dua kalimat diringkas dari abstrak. Istilah teknis yang lazim tetap ditulis dalam bahasa Inggris dan dicetak miring, disertai glosarium.</li>
+<li>Gemini membaca isi lengkap makalah (PDF akses terbuka) dan menyusun ringkasan dalam bahasa Inggris dan Indonesia dengan enam bagian: latar belakang masalah, penelitian terkait, kontribusi dan kebaruan, metode, hasil dan pembahasan, serta penelitian selanjutnya. Jika PDF tidak tersedia, teks lengkapnya dicari di <a href="https://core.ac.uk">CORE</a>, dan jika tetap tidak ada, ringkasan dibuat dari abstrak. TL;DR dua kalimat diringkas dari abstrak. Istilah teknis yang lazim tetap ditulis dalam bahasa Inggris dan dicetak miring, disertai glosarium.</li>
 </ol>
 
 <h2>Mencari dan menjelajah</h2>

@@ -204,7 +204,7 @@ class CorePipelineTest(unittest.TestCase):
              mock.patch.object(pipeline.store, "save"), \
              mock.patch.object(pipeline.relevance, "is_relevant", return_value=True), \
              mock.patch.object(pipeline, "Summarizer") as summarizer, \
-             mock.patch.dict("os.environ", {"CORE_API_KEY": "kunci"}), \
+             mock.patch.object(pipeline, "CoreClient", side_effect=lambda settings, log: client(**settings)), \
              mock.patch.object(http, "get_json", return_value={"results": [work(1), work(2)]}):
             summarizer.return_value = fake = FakeSummarizer()
             fake.enabled = True

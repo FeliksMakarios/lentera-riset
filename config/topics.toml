@@ -93,6 +93,22 @@ models = ["gemini-flash-lite-latest", "gemini-flash-latest"]
 busy_wait_seconds = 60
 max_busy_papers = 4
 
+[core]
+# Isi lengkap dari CORE (core.ac.uk), dipakai jika PDF tidak ada atau gagal diunduh.
+# Butuh secret CORE_API_KEY; tanpa kunci, langkah ini dilewati.
+enabled = true
+# Jumlah DOI per permintaan dan jeda antarpermintaan dalam detik (batas CORE 10 per menit).
+batch_size = 20
+request_delay_seconds = 7
+# Teks yang lebih panjang dipotong sebelum dikirim ke Gemini.
+max_chars = 150000
+# Makalah lama yang ringkasannya dari abstrak diperiksa ulang setiap sekian hari,
+# paling banyak sekian makalah per jalankan.
+recheck_days = 14
+max_checks_per_run = 100
+# Jumlah maksimum ringkasan lama yang dibuat ulang dari isi lengkap per jalankan.
+max_upgrades_per_run = 10
+
 [embeddings]
 # Vektor makna (embedding) makalah untuk pencarian semantik dan "makalah serupa".
 # Model dan dimensi harus sama dengan EMBED_MODEL dan EMBED_DIMENSIONS di

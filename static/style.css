@@ -351,6 +351,12 @@ a.chip:hover { text-decoration: underline; }
 /* Beranda */
 .badge-new { display: inline-block; padding: 0 8px; border: 1px solid var(--accent); border-radius: 999px; color: var(--accent-text); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.03em; line-height: 1.7; }
 .home-facts { margin: 10px 0 0 !important; font-size: 0.88rem; }
+.home-facts .dot { opacity: 0.6; }
+@media (max-width: 640px) {
+  .facts-date { display: block; }
+  .facts-date + .dot { display: none; }
+}
+@media (max-width: 359px) { .home-facts { font-size: 0.76rem; } }
 .home-facts a { color: var(--accent-text); text-decoration: none; }
 .home-facts a:hover { text-decoration: underline; }
 .rank { display: inline-flex; align-items: center; justify-content: center; min-width: 1.6em; height: 1.6em; border-radius: 999px; background: var(--accent); color: var(--on-accent); font-weight: 700; font-size: 0.75rem; }
@@ -421,10 +427,14 @@ a.chip:hover { text-decoration: underline; }
 .row:hover { border-color: var(--head); }
 .row-title { display: block; color: var(--text); font-weight: 600; text-decoration: none; line-height: 1.35; }
 .row-title:hover { color: var(--link); text-decoration: underline; }
-.row-meta { display: flex; flex-wrap: wrap; gap: 2px 6px; color: var(--muted); font-size: 0.8rem; margin-top: 6px; }
+.row-meta { color: var(--muted); font-size: 0.8rem; margin-top: 6px; }
 .row-task { color: var(--chip-text); font-weight: 600; }
 .row-authors { margin: 4px 0 0; color: var(--muted); font-size: 0.8rem; }
-.dot { opacity: 0.6; }
+/* Titik pemisah menempel di depan setiap butir. Butir pertama di tiap baris selalu berada
+   di tepi kiri, dan titiknya terpotong clip-path, jadi tidak ada titik yang tertinggal sendirian. */
+.dot-list { display: flex; flex-wrap: wrap; row-gap: 2px; margin-left: -1.1em; clip-path: inset(-4px -4px -4px 0.85em); }
+.dot-list > * { position: relative; padding-left: 1.1em; min-width: 0; }
+.dot-list > *::before { content: "·"; content: "·" / ""; position: absolute; left: 0; width: 1.1em; text-align: center; font-weight: 400; opacity: 0.6; }
 
 /* Halaman hasil pencarian */
 .search-head { padding: 28px 0 4px; }

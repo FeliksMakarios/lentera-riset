@@ -154,14 +154,13 @@
     var title = L.el("a", "row-title", p.title);
     title.href = L.paperUrl(p.id);
     item.appendChild(title);
-    var meta = L.el("div", "row-meta");
+    var meta = L.el("div", "row-meta dot-list");
     var parts = [];
     if (p.tasks.length) parts.push(p.tasks.slice(0, 2).map(function (t) { return nameOf("tugas", t); }).join(", "));
     parts.push(L.dateLabel(p.date));
     parts.push(p.source);
     if (p.languages.length) parts.push(p.languages.slice(0, 3).map(function (l) { return nameOf("bahasa", l); }).join(", "));
     parts.forEach(function (text, i) {
-      if (i) meta.appendChild(L.el("span", "dot", "·"));
       meta.appendChild(L.el("span", i === 0 && p.tasks.length ? "row-task" : "", text));
     });
     item.appendChild(meta);
